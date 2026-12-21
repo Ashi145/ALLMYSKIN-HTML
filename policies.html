@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marketplace policy status — AllMySkin</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="help.css" />
+  </head>
+  <body class="help-page">
+    <header class="help-header">
+      <a class="brand-logo" href="index.html" aria-label="AllMySkin home"><img src="all-my-skin-logo-card.png" alt="AllMySkin" /></a>
+      <nav aria-label="Policy navigation"><a href="help.html">Help Centre</a><a href="account.php#privacy">Privacy controls</a></nav>
+    </header>
+    <main>
+      <section class="help-intro"><p class="eyebrow">Important project status</p><h1>Policy <em>drafts.</em></h1><p>This prototype is not ready to process real customer or seller data. These notices describe current limitations and are not legal advice or a claim of regulatory compliance.</p></section>
+      <article class="help-article">
+        <h2>Privacy and data handling</h2>
+        <p class="help-article__body">The prototype uses a PHP session and private JSON files for a limited set of account, order and support data. The default private data location is temporary and may be cleared by the host. A deployment operator must configure durable private storage, backups, retention and deletion procedures before inviting real users. Some browsing and cart state is held in this browser's local storage. Do not submit health details, skin photographs, identity documents or other sensitive information.</p>
+        <p class="help-article__body">You can download the account data currently available to the prototype from Privacy &amp; Account. A deletion control records a request for manual review; it does not automatically erase data. No email, SMS, push or password-reset delivery service is connected.</p>
+      </article>
+      <article class="help-article">
+        <h2>Orders, payments and seller applications</h2>
+        <p class="help-article__body">Online payment processing is not configured. Checkout can create a server-verified pending order only when an approved product and valid stock record exist; it does not collect or confirm payment. Seller applications are not submitted to the backend. Seller and administrator accounts require controlled provisioning, and product/store moderation is not yet available through a complete administrator workflow.</p>
+      </article>
+      <article class="help-article">
+        <h2>Before public launch</h2>
+        <p class="help-article__body">AllMySkin must obtain qualified Uganda and regional legal review, verify current regulator requirements, publish approved policy versions and effective dates, and implement production-grade storage, payment, support, retention, recovery and access-control processes. Do not treat this prototype as a live marketplace or rely on it for legal compliance.</p>
+        <p>Uganda Personal Data Protection Office: <a href="https://pdpo.go.ug/" rel="noopener noreferrer">pdpo.go.ug</a></p>
+      </article>
+    </main>
+  </body>
+</html>

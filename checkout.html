@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure checkout — AllMySkin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="checkout.css" />
+  </head>
+  <body class="checkout-page">
+    <header class="checkout-header">
+      <a class="brand-logo brand-logo--header" href="index.html" aria-label="AllMySkin home"><img src="all-my-skin-logo-card.png" alt="AllMySkin" /></a>
+      <a class="text-link" href="account.php#cart">Back to cart <span>←</span></a>
+      <span class="secure-label">Secure checkout</span>
+    </header>
+
+    <main class="checkout-layout">
+      <section class="checkout-main">
+        <div class="checkout-progress" aria-label="Checkout progress">
+          <button class="active" type="button" data-checkout-step="1"><span>1</span>Information</button>
+          <button type="button" data-checkout-step="2"><span>2</span>Delivery</button>
+          <button type="button" data-checkout-step="3"><span>3</span>Review</button>
+          <button type="button" data-checkout-step="4"><span>4</span>Payment</button>
+        </div>
+
+        <form id="checkout-form" novalidate>
+          <section class="checkout-step active" data-step-panel="1">
+            <p class="eyebrow">Step 1 of 4</p>
+            <h1>Customer <em>information.</em></h1>
+            <div class="field-grid">
+              <label>Full name<input name="fullName" autocomplete="name" required /></label>
+              <label>Email address<input type="email" name="email" autocomplete="email" required /></label>
+              <label>Phone number<input type="tel" name="phone" autocomplete="tel" required /></label>
+              <label>Country<select name="country"><option>Uganda</option><option>Kenya</option><option>Rwanda</option><option>Tanzania</option></select></label>
+            </div>
+            <label class="check-label"><input type="checkbox" name="orderUpdates" checked /> Send me order and delivery updates</label>
+          </section>
+
+          <section class="checkout-step" data-step-panel="2">
+            <p class="eyebrow">Step 2 of 4</p>
+            <h1>Delivery <em>address.</em></h1>
+            <div id="saved-addresses" class="saved-addresses"></div>
+            <button class="text-link" type="button" id="use-new-address">Use a new address</button>
+            <div class="field-grid address-fields" id="address-fields">
+              <label>Recipient name<input name="recipient" autocomplete="name" /></label>
+              <label>Recipient phone<input type="tel" name="recipientPhone" autocomplete="tel" /></label>
+              <label>Region or district<input name="region" /></label>
+              <label>City or town<input name="city" /></label>
+              <label>Area or neighbourhood<input name="area" /></label>
+              <label>Street or building<input name="street" /></label>
+              <label class="full-field">Delivery landmark<textarea name="landmark"></textarea></label>
+            </div>
+            <h2>Delivery method</h2>
+            <div class="delivery-options">
+              <label class="delivery-option"><input type="radio" name="delivery" value="Confirm with seller" checked /><span><strong>Confirm delivery with the seller</strong><small>Delivery availability and any fee are confirmed before payment.</small></span></label>
+            </div>
+          </section>
+
+          <section class="checkout-step" data-step-panel="3">
+            <p class="eyebrow">Step 3 of 4</p>
+            <h1>Review <em>your order.</em></h1>
+            <div id="review-cart" class="review-cart"></div>
+            <label class="coupon-field">Coupon code<div><input type="text" name="coupon" placeholder="Enter coupon code" /><button type="button" id="apply-coupon">Apply</button></div></label>
+            <p id="coupon-status" class="form-status" role="status"></p>
+            <label class="check-label"><input type="checkbox" name="confirmDetails" required /> I have reviewed the order details and agree to proceed.</label>
+          </section>
+
+          <section class="checkout-step" data-step-panel="4">
+            <p class="eyebrow">Step 4 of 4</p>
+            <h1>Choose <em>payment.</em></h1>
+            <p class="payment-note">Payment options are prepared for secure provider verification. No payment is claimed successful until an independent provider result is confirmed.</p>
+            <div class="payment-not-configured">
+              <strong>Online payment is not configured yet.</strong>
+              <p>You may create a pending order, but no payment will be taken or marked as successful. The marketplace must confirm delivery fees and enable a verified payment provider before payment.</p>
+            </div>
+          </section>
+
+          <div class="checkout-actions"><button class="button button--outline" type="button" id="checkout-back" hidden>Back</button><button class="button button--green" type="button" id="checkout-next">Continue</button></div>
+          <p class="form-status" id="checkout-status" role="status"></p>
+        </form>
+      </section>
+
+      <aside class="order-summary">
+        <p class="eyebrow">Order summary</p>
+        <h2><span id="summary-item-count">0</span> items</h2>
+        <div id="summary-items" class="summary-items"><p>Your cart is empty.</p></div>
+        <div class="summary-totals">
+          <p><span>Subtotal</span><strong id="summary-subtotal">UGX 0</strong></p>
+          <p><span>Delivery</span><strong id="summary-delivery">UGX 0</strong></p>
+          <p><span>Discount</span><strong id="summary-discount">−UGX 0</strong></p>
+          <p class="grand-total"><span>Total</span><strong id="summary-total">UGX 0</strong></p>
+        </div>
+        <p class="summary-note">Prices and inventory require independent server verification before a real order can be confirmed.</p>
+      </aside>
+    </main>
+
+    <dialog id="order-confirmation">
+      <div class="confirmation-mark">✓</div>
+      <p class="eyebrow">Checkout prepared</p>
+      <h2>Pending order <em>created.</em></h2>
+      <p id="confirmation-reference"></p>
+      <div id="confirmation-details"></div>
+      <div class="form-actions"><button class="button button--outline" type="button" id="print-receipt">Print receipt</button><a class="button button--green" href="account.php#orders">Track order</a></div>
+    </dialog>
+    <div class="toast" id="checkout-toast" role="status" aria-live="polite"></div>
+    <script src="checkout.js"></script>
+  </body>
+</html>

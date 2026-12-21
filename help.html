@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Help Centre — AllMySkin</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="help.css" />
+  </head>
+  <body class="help-page">
+    <header class="help-header">
+      <a class="brand-logo" href="index.html" aria-label="AllMySkin home"><img src="all-my-skin-logo-card.png" alt="AllMySkin" /></a>
+      <nav aria-label="Help navigation"><a href="account.php#support">Contact support</a><a href="auth.html#seller">Seller help</a></nav>
+    </header>
+    <main>
+      <section class="help-intro"><p class="eyebrow">Help &amp; guidance</p><h1>How can we <em>help you?</em></h1><p>Search published marketplace guidance or contact support from your account.</p></section>
+      <form id="help-search"><label for="help-query">Search help articles</label><div><input id="help-query" type="search" placeholder="Orders, delivery, account…" /><button class="button button--green" type="submit">Search</button></div></form>
+      <p id="help-status" role="status"></p>
+      <section id="help-results" aria-live="polite"></section>
+    </main>
+    <script src="help.js"></script>
+  </body>
+</html>

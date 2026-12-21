@@ -1,0 +1,33 @@
+.admin-page { min-height: 100vh; background: var(--ivory, #f8f6f0); color: var(--ink, #26352e); }
+.admin-header { min-height: 76px; padding: 1rem clamp(1rem, 4vw, 3rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #fff; border-bottom: 1px solid #e8e8df; }
+.admin-header .brand-logo img { width: 150px; height: auto; }
+.admin-header button { border: 0; background: transparent; color: #285d48; font: inherit; cursor: pointer; }
+.admin-page main { width: min(1200px, calc(100% - 2rem)); margin: 2rem auto; }
+.admin-login, .admin-card { width: min(600px, 100%); margin: 3rem auto; padding: clamp(1.25rem, 4vw, 2rem); background: #fff; border: 1px solid #e8e8df; border-radius: 16px; }
+.admin-login form, .admin-card { display: grid; gap: 1rem; }
+.admin-login label, .admin-card label { display: grid; gap: .45rem; }
+.admin-login input, .admin-card input, .admin-card textarea, .admin-card select, .admin-record-list textarea, .admin-record-list select { padding: .8rem; border: 1px solid #d5dad3; border-radius: 8px; font: inherit; }
+.admin-card textarea, .admin-record-list textarea { min-height: 90px; resize: vertical; }
+.admin-nav { display: flex; flex-wrap: wrap; gap: .5rem; border-bottom: 1px solid #ddd; margin-bottom: 2rem; }
+.admin-nav button { border: 0; padding: .8rem 1rem; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.admin-nav button.active { color: #245c45; border-bottom: 3px solid #245c45; }
+.admin-view { display: none; }
+.admin-view.active { display: block; }
+.admin-heading { margin: 1rem 0 1.5rem; }
+.admin-heading h1, .admin-login h1 { font-family: var(--font-display, Georgia, serif); font-weight: 500; }
+.admin-heading em, .admin-login em { color: #41745a; }
+.admin-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+.admin-metrics article, .admin-record, .admin-card { background: #fff; border: 1px solid #e8e8df; border-radius: 14px; padding: 1.2rem; }
+.admin-metrics article { display: grid; gap: .5rem; }
+.admin-metrics strong { font-size: 1.6rem; }
+.admin-record-list { display: grid; gap: 1rem; }
+.admin-record h2 { margin: .3rem 0; font-size: 1.15rem; }
+.admin-record small { color: #626c65; }
+.admin-record form { display: grid; gap: .75rem; margin-top: 1rem; }
+.admin-record blockquote { margin: .75rem 0; padding: .6rem 1rem; border-left: 3px solid #abc8b4; background: #f7faf6; }
+.admin-empty { padding: 1rem; color: #59665e; background: #fff; border-radius: 10px; }
+@media (max-width: 600px) {
+  .admin-header .brand-logo img { width: 120px; }
+  .admin-nav { overflow-x: auto; flex-wrap: nowrap; }
+  .admin-nav button { white-space: nowrap; }
+}

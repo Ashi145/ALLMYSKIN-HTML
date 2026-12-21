@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff sign in — AllMySkin</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="admin-page">
+    <header class="admin-header">
+      <a class="brand-logo" href="index.html" aria-label="AllMySkin home"><img src="all-my-skin-logo-card.png" alt="AllMySkin" /></a>
+      <span>Marketplace staff sign in</span>
+    </header>
+    <main>
+      <section class="admin-login">
+        <p class="eyebrow">Restricted access</p>
+        <h1>Administrator <em>sign in.</em></h1>
+        <p>Only provisioned marketplace staff accounts can open this workspace.</p>
+        <form id="admin-login-form">
+          <label>Email or phone<input name="identity" autocomplete="username" required /></label>
+          <label>Password<input type="password" name="password" autocomplete="current-password" required /></label>
+          <button class="button button--green" type="submit">Sign in</button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <script src="admin-login.js"></script>
+  </body>
+</html>

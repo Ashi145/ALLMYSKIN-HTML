@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seller storefront — AllMySkin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="store.css" />
+  </head>
+  <body>
+    <header class="store-header">
+      <a class="brand-logo" href="index.html" aria-label="AllMySkin home"><img src="all-my-skin-logo-card.png" alt="AllMySkin" /></a>
+      <nav aria-label="Store navigation"><a href="index.html#concerns">Skin concerns</a><a href="index.html#categories">Categories</a><a href="account.php#cart">Cart</a></nav>
+    </header>
+    <main>
+      <section class="store-hero">
+        <div class="store-cover"></div>
+        <div class="store-identity">
+          <span class="store-logo" id="store-logo">S</span>
+          <div><p class="eyebrow" id="store-location">Uganda</p><h1 id="store-name">Your store</h1><p id="store-description">Approved skincare products and store information will appear here.</p><p id="store-rating">No published seller ratings yet.</p></div>
+        </div>
+      </section>
+      <section class="store-products">
+        <div class="store-section-heading"><div><p class="eyebrow">The collection</p><h2>Shop <em>this store.</em></h2></div><span id="store-product-count">0 products</span></div>
+        <div id="store-product-grid" class="store-product-grid"></div>
+      </section>
+      <section class="store-details">
+        <article><p class="eyebrow">About the store</p><h2>Carefully presented <em>skincare.</em></h2><p id="store-details-description">Store information is not available yet.</p></article>
+        <article><p class="eyebrow">Delivery</p><h2>Coverage &amp; <em>contact.</em></h2><p id="store-delivery">Delivery coverage has not been published.</p><p id="store-contact"></p></article>
+      </section>
+    </main>
+    <dialog id="store-action-dialog" class="store-action-dialog">
+      <form id="store-action-form">
+        <p class="eyebrow" id="store-action-title">Contact the marketplace</p>
+        <h2 id="store-action-product"></h2>
+        <label id="store-action-category-label" hidden>Report category<select name="category"><option>Misleading listing</option><option>Counterfeit concern</option><option>Inappropriate content</option><option>Privacy violation</option><option>Other</option></select></label>
+        <label id="store-action-message-label">Your question<textarea name="message" maxlength="3000" required></textarea></label>
+        <div class="form-actions"><button type="button" class="button button--outline" id="store-action-cancel">Cancel</button><button type="submit" class="button button--green">Submit privately</button></div>
+        <p class="form-status" role="status" id="store-action-status"></p>
+      </form>
+    </dialog>
+    <script src="store.js"></script>
+  </body>
+</html>

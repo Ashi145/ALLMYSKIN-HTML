@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#23483b" />
+    <meta name="description" content="AllMySkin brings skincare from trusted Ugandan sellers together in one elegant marketplace." />
+    <title>AllMySkin — Skincare that understands you</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="announcement">
+      <p>Discover skincare from trusted sellers across Uganda.</p>
+      <button class="announcement__close" type="button" aria-label="Dismiss announcement">&times;</button>
+    </div>
+
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <button class="icon-button menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <a class="brand-logo" href="#top" aria-label="AllMySkin home"><img src="all-my-skin-logo-card.png" alt="AllMySkin" /></a>
+
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#top">Home</a>
+          <button class="nav-trigger" type="button" data-menu="shop">Shop All <span>⌄</span></button>
+          <button class="nav-trigger" type="button" data-menu="concerns">Skin Concerns <span>⌄</span></button>
+          <button class="nav-trigger" type="button" data-menu="categories">Categories <span>⌄</span></button>
+          <a href="#brands">Brands</a>
+          <a href="#journal">Discover</a>
+          <a href="#about">About Us</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-button" id="header-search" type="button" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+          </button>
+          <a class="icon-button account-button" href="auth.html#customer-login" aria-label="Account">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21c1-4.4 3.5-6.5 7.5-6.5S18.5 16.6 19.5 21"/></svg>
+          </a>
+          <button class="icon-button" id="wishlist-button" type="button" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 5.8c-1.8-2-4.8-1.7-6.5.2L12 8.4 9.7 6C8 4.1 5 3.8 3.2 5.8c-2.1 2.3-1.4 5.8.7 7.8L12 21l8.1-7.4c2.1-2 2.8-5.5.7-7.8z"/></svg>
+            <span class="action-count" id="wishlist-count" hidden>0</span>
+          </button>
+          <button class="icon-button" id="cart-button" type="button" aria-label="Shopping bag">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8zM9 9V6a3 3 0 016 0v3"/></svg>
+            <span class="action-count" id="cart-count" hidden>0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mega-menu" id="mega-menu" aria-hidden="true">
+        <div class="mega-menu__inner" id="mega-menu-content"></div>
+      </div>
+
+      <aside class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <div class="mobile-menu__top">
+          <a class="brand-logo brand-logo--mobile" href="#top" aria-label="AllMySkin home"><img src="all-my-skin-logo-card.png" alt="AllMySkin" /></a>
+          <button class="icon-button menu-close" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <nav aria-label="Mobile navigation">
+          <a href="#top">Home</a>
+          <button type="button" data-mobile-target="mobile-shop">Shop All <span>+</span></button>
+          <div class="mobile-submenu" id="mobile-shop">
+            <a href="#categories">Facial cleansers</a><a href="#categories">Moisturisers</a>
+            <a href="#categories">Serums</a><a href="#categories">Sunscreens</a>
+          </div>
+          <button type="button" data-mobile-target="mobile-concerns">Skin Concerns <span>+</span></button>
+          <div class="mobile-submenu" id="mobile-concerns">
+            <a href="#concerns">Eczema-prone skin</a><a href="#concerns">Acne-prone skin</a>
+            <a href="#concerns">Hyperpigmentation</a><a href="#concerns">Sensitive skin</a>
+          </div>
+          <a href="#categories">Categories</a><a href="#brands">Brands</a>
+          <a href="#journal">Discover</a><a href="#about">About Us</a>
+        </nav>
+        <a class="button button--green mobile-account" href="auth.html#customer-login">Account &amp; Orders</a>
+      </aside>
+      <div class="menu-backdrop" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <section class="search-band" aria-label="Search AllMySkin">
+        <div class="search-shell">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+          <input id="site-search" type="search" autocomplete="off" placeholder="Search products, ingredients, brands or skin concerns..." aria-label="Search AllMySkin" />
+          <button id="search-submit" type="button">Search</button>
+          <div class="search-suggestions" id="search-suggestions" hidden></div>
+        </div>
+      </section>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <p class="eyebrow">Your skin. Your journey. Your discovery.</p>
+          <h1 id="hero-title">Every skin has a story.<br /><em>Find what feels right.</em></h1>
+          <p class="hero__text">Explore skincare from trusted sellers, discover ingredients and find products suited to your skin concerns. All your skincare discoveries, together in one place.</p>
+          <div class="hero__actions">
+            <a class="button button--green" href="#featured">Explore skincare</a>
+            <a class="button button--outline" href="#concerns">Shop by skin concern</a>
+          </div>
+          <ul class="trust-row" aria-label="AllMySkin benefits">
+            <li><span>01</span> Multiple brands</li>
+            <li><span>02</span> Seller profiles</li>
+            <li><span>03</span> Uganda-wide discovery</li>
+          </ul>
+        </div>
+        <div class="hero__visual">
+          <div class="hero__image-wrap">
+            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;w=1100&amp;q=88" alt="African woman with natural skin in soft daylight" fetchpriority="high" decoding="async" />
+            <p class="hero__caption">Care begins with understanding.</p>
+          </div>
+          <div class="hero__seal" aria-label="Curated with care">
+            <span>CURATED</span><strong>with care</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="concerns section" id="concerns" aria-labelledby="concerns-title">
+        <div class="section-heading section-heading--split">
+          <div>
+            <p class="eyebrow">Find your starting point</p>
+            <h2 id="concerns-title">Skincare that understands <em>your concerns.</em></h2>
+          </div>
+          <p>Explore products organised around different skin needs and discover options worth knowing about.</p>
+        </div>
+        <div class="concern-grid">
+          <a class="concern-card concern-card--large" href="#featured" data-concern="Eczema and very dry skin">
+            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Skincare texture and bottle" loading="lazy" decoding="async" />
+            <span class="concern-card__label">Eczema-prone &amp; very dry skin <b>→</b></span>
+          </a>
+          <a class="concern-card" href="#featured" data-concern="Acne and blemishes">
+            <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Cleanser and skincare essentials" loading="lazy" decoding="async" />
+            <span class="concern-card__label">Acne-prone skin <b>→</b></span>
+          </a>
+          <a class="concern-card" href="#featured" data-concern="Hyperpigmentation">
+            <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Skincare serum bottle" loading="lazy" decoding="async" />
+            <span class="concern-card__label">Hyperpigmentation <b>→</b></span>
+          </a>
+          <a class="concern-card" href="#featured" data-concern="Sensitive skin">
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Minimal skincare jar" loading="lazy" decoding="async" />
+            <span class="concern-card__label">Sensitive skin <b>→</b></span>
+          </a>
+          <a class="concern-card" href="#featured" data-concern="Uneven skin tone">
+            <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Premium skincare bottles" loading="lazy" decoding="async" />
+            <span class="concern-card__label">Uneven skin tone <b>→</b></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="featured section" id="featured" aria-labelledby="featured-title">
+        <div class="section-heading section-heading--row">
+          <div>
+            <p class="eyebrow">The edit</p>
+            <h2 id="featured-title">Discover your next <em>skincare favourite.</em></h2>
+          </div>
+          <a class="text-link" href="#categories">View all products <span>→</span></a>
+        </div>
+        <div class="product-empty">
+          <div class="product-empty__visual">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 16h16l4 8v28H20V24l4-8z"/><path d="M24 16v-6h16v6M20 28h24M27 36h10"/></svg>
+          </div>
+          <div>
+            <p class="eyebrow">Opening collection soon</p>
+            <h3>Thoughtful products are on their way.</h3>
+            <p>We’re bringing approved products and trusted sellers into the AllMySkin marketplace. Explore our skin concerns and categories in the meantime.</p>
+            <a class="button button--outline" href="#categories">Explore categories</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="categories section" id="categories" aria-labelledby="categories-title">
+        <div class="section-heading section-heading--row">
+          <div>
+            <p class="eyebrow">Explore the shelves</p>
+            <h2 id="categories-title">Shop by <em>product category.</em></h2>
+          </div>
+        </div>
+        <div class="category-grid">
+          <a href="#featured"><span class="category-grid__number">01</span><strong>Cleansers</strong><small>Refresh &amp; cleanse</small><b>→</b></a>
+          <a href="#featured"><span class="category-grid__number">02</span><strong>Moisturisers</strong><small>Hydrate &amp; replenish</small><b>→</b></a>
+          <a href="#featured"><span class="category-grid__number">03</span><strong>Serums</strong><small>Target your skin needs</small><b>→</b></a>
+          <a href="#featured"><span class="category-grid__number">04</span><strong>Sunscreens</strong><small>Protect every day</small><b>→</b></a>
+          <a href="#featured"><span class="category-grid__number">05</span><strong>Body care</strong><small>From neck to toe</small><b>→</b></a>
+          <a href="#featured"><span class="category-grid__number">06</span><strong>Treatments</strong><small>Focused care</small><b>→</b></a>
+        </div>
+      </section>
+
+      <section class="brands section" id="brands" aria-labelledby="brands-title">
+        <div class="brands__heading">
+          <p class="eyebrow">The marketplace</p>
+          <h2 id="brands-title">Discover brands and sellers <em>you’ll love.</em></h2>
+        </div>
+        <div class="brands__empty">
+          <span>Brand discovery</span>
+          <p>Approved brands and verified seller stores will appear here.</p>
+          <a class="text-link" href="#newsletter">Get marketplace updates <span>→</span></a>
+        </div>
+      </section>
+
+      <section class="benefits section" id="about" aria-labelledby="benefits-title">
+        <div class="section-heading section-heading--split">
+          <div>
+            <p class="eyebrow">Why AllMySkin</p>
+            <h2 id="benefits-title">More than a skincare shop.<br /><em>A place to discover.</em></h2>
+          </div>
+        </div>
+        <div class="benefit-grid">
+          <article><span>01</span><h3>A marketplace of possibilities</h3><p>Explore skincare from different sellers and brands in one considered destination.</p></article>
+          <article><span>02</span><h3>Discover by skin concern</h3><p>Find products through organised skin categories and clear ingredient information.</p></article>
+          <article><span>03</span><h3>Transparent product information</h3><p>Understand descriptions, ingredients, precautions and the sellers behind each product.</p></article>
+          <article><span>04</span><h3>Convenient shopping</h3><p>Move through discovery and checkout with an organised, secure shopping experience.</p></article>
+        </div>
+      </section>
+
+      <section class="journal section" id="journal" aria-labelledby="journal-title">
+        <div class="section-heading section-heading--row">
+          <div>
+            <p class="eyebrow">The AllMySkin journal</p>
+            <h2 id="journal-title">Know your skin. <em>Understand your skincare.</em></h2>
+          </div>
+        </div>
+        <div class="journal-grid">
+          <article>
+            <a href="#newsletter" class="journal-card__image"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Skincare ingredients arranged on a table" loading="lazy" decoding="async" /></a>
+            <p class="article-meta">Ingredients <span>6 min read</span></p>
+            <h3><a href="#newsletter">Understanding skincare ingredients</a></h3>
+          </article>
+          <article>
+            <a href="#newsletter" class="journal-card__image"><img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Woman applying a gentle skincare routine" loading="lazy" decoding="async" /></a>
+            <p class="article-meta">Routines <span>5 min read</span></p>
+            <h3><a href="#newsletter">Building a simple, consistent routine</a></h3>
+          </article>
+          <article>
+            <a href="#newsletter" class="journal-card__image"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Natural skincare creams and botanical ingredients" loading="lazy" decoding="async" /></a>
+            <p class="article-meta">Sensitive skin <span>7 min read</span></p>
+            <h3><a href="#newsletter">Caring for easily irritated skin</a></h3>
+          </article>
+        </div>
+      </section>
+
+      <section class="trust section" aria-labelledby="trust-title">
+        <div class="trust__copy">
+          <p class="eyebrow">Trust, by design</p>
+          <h2 id="trust-title">Confidence comes from <em>transparency.</em></h2>
+        </div>
+        <ul class="trust__list">
+          <li><span>01</span><strong>Seller details</strong></li>
+          <li><span>02</span><strong>Product review</strong></li>
+          <li><span>03</span><strong>Clear ingredient information</strong></li>
+          <li><span>04</span><strong>Transparent pricing</strong></li>
+        </ul>
+      </section>
+
+      <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+        <div>
+          <p class="eyebrow">Join the AllMySkin community</p>
+          <h2 id="newsletter-title">Stay close to your <em>skincare journey.</em></h2>
+        </div>
+        <form id="newsletter-form" novalidate>
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <div class="newsletter__field">
+            <input id="newsletter-email" type="email" autocomplete="email" placeholder="Your email address" required />
+            <button type="submit" aria-label="Subscribe">→</button>
+          </div>
+          <p class="newsletter__note" id="newsletter-status">By subscribing, you agree to receive AllMySkin updates. We respect your privacy.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand-logo brand-logo--footer" href="#top" aria-label="AllMySkin home"><img src="all-my-skin-logo-card.png" alt="AllMySkin" /></a>
+          <p>A thoughtful skincare marketplace bringing products, people and skin concerns together.</p>
+          <div class="social-links">
+            <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">Ig</a><a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">Fb</a><a href="https://tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">Tk</a>
+          </div>
+        </div>
+        <div class="footer__column"><h3>Shop</h3><a href="#featured">Shop All</a><a href="#concerns">Skin Concerns</a><a href="#categories">Categories</a><a href="#brands">Brands</a><a href="#featured">New Arrivals</a></div>
+        <div class="footer__column"><h3>Your Account</h3><a href="auth.html#customer-login">My Account</a><a href="account.php">My Orders</a><a href="account.php#wishlist">Wishlist</a><a href="account.php#orders">Track Order</a><a href="auth.html#seller">Seller Registration</a><a href="seller.php#overview">Seller Dashboard</a></div>
+        <div class="footer__column"><h3>Customer Support</h3><a href="account.php#support">Contact Us</a><a href="help.html">FAQs</a><a href="help.html">Shipping</a><a href="help.html">Returns &amp; Refunds</a><a href="help.html">Help Centre</a></div>
+        <div class="footer__column"><h3>Policies</h3><a href="policies.html">Privacy notice draft</a><a href="policies.html">Terms status</a><a href="policies.html">Seller policies</a><a href="policies.html">Listing policy status</a></div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="year"></span> AllMySkin. Operating across Uganda.</p>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <div class="cart-drawer" id="cart-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shopping bag">
+      <div class="cart-drawer__top"><h2>Your bag</h2><button class="icon-button cart-close" type="button" aria-label="Close bag">&times;</button></div>
+      <div class="cart-drawer__body"><p>Your bag is empty.</p><a class="button button--outline" href="account.php#cart" style="width:100%;margin-top:16px">Open shopping cart</a></div>
+    </div>
+    <div class="drawer-backdrop" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
